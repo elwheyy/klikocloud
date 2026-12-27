@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>Galeria Exclusiva</title>
+
+<style>
+:root {
+  --bg: #090812;
+  --panel: #151322;
+  --purple: #9147ff;
+  --pink: #ff3e9d;
+  --text: #f7f3ff;
+  --muted: #aaa4bd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 10%, #40206b 0%, transparent 38%),
+    radial-gradient(ellipse at 90% 35%, #521b49 0%, transparent 32%),
+    linear-gradient(145deg, #090812, #100d1d 55%, #090812);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  border-bottom: 1px solid #ffffff12;
+  background: #090812a8;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-actions button {
+  border: 1px solid #ffffff25;
+  background: #ffffff0c;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.profile {
+  text-align: center;
+  padding: 42px 20px 30px;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--purple);
+  padding: 4px;
+  background: #171125;
+  box-shadow: 0 0 28px #9147ff65;
+}
+
+.profile h1 {
+  margin-top: 17px;
+  font-size: 27px;
+}
+
+.profile p {
+  color: var(--muted);
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.profile .status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  color: #e7d5ff;
+  background: #9147ff20;
+  border: 1px solid #9147ff55;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 15px 22px 65px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 22px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 19px;
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 17px;
+  background: var(--panel);
+  border: 1px solid #ffffff18;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(13px) brightness(.55);
+  transform: scale(1.08);
+  transition: filter .35s, transform .35s;
+}
+
+.photo-card .overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(transparent, #09081280);
+}
+
+.lock-icon {
+  font-size: 27px;
+  text-shadow: 0 2px 12px #000;
+}
+
+.view-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  color: white;
+  font-weight: bold;
+  letter-spacing: .7px;
+  cursor: pointer;
+  background: linear-gradient(110deg, var(--purple), var(--pink));
+  box-shadow: 0 5px 22px #9147ff60;
+  transition: transform .2s, filter .2s;
+}
+
+.view-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.15);
+}
+
+.photo-card small {
+  color: white;
+  font-size: 12px;
+  text-shadow: 0 1px 5px #000;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #777187;
+  font-size: 12px;
+  border-top: 1px solid #ffffff12;
+}
+
+/* Visualização da foto */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  padding: 20px;
+  background: #05040bed;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: min(90vw, 850px);
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 0 45px #9147ff35;
+}
+
+.close, .nav-btn {
+  position: absolute;
+  border: 1px solid #ffffff30;
+  background: #201b30;
+  color: white;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  font-size: 24px;
+}
+
+.close {
+  top: 20px;
+  right: 20px;
+}
+
+.nav-btn {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.prev { left: 18px; }
+.next { right: 18px; }
+
+/* Modal de idioma */
+.language-modal {
+  display: none;
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  background: #000b;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.language-modal.active {
+  display: flex;
+}
+
+.language-box {
+  width: 100%;
+  max-width: 320px;
+  padding: 25px;
+  border-radius: 18px;
+  background: #191528;
+  border: 1px solid #ffffff20;
+  text-align: center;
+}
+
+.language-box h3 {
+  margin-bottom: 18px;
+}
+
+.language-box button {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  padding: 12px;
+  color: white;
+  background: #302343;
+  border: 1px solid #ffffff15;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  header { padding: 17px 5%; }
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  main { padding-left: 13px; padding-right: 13px; }
+  .profile { padding-top: 32px; }
+  .profile h1 { font-size: 23px; }
+  .photo-card { border-radius: 12px; }
+  .view-btn { padding: 10px 17px; font-size: 11px; }
+  .nav-btn { width: 36px; height: 36px; }
+}
+
+@media (max-width: 350px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GALERIA <span>EXCLUSIVA</span></div>
+
+  <div class="header-actions">
+    <button onclick="openLanguage()">🌐 Idioma</button>
+  </div>
+</header>
+
+<section class="profile">
+  <img
+    class="avatar"
+    src="https://www.dropbox.com/scl/fi/oakhzkixm8zunm7wwnb0d/d56cc790-d23a-43b4-bc37-fe726dc2e337.webp?rlkey=ttrsz5nx1qdh3cu0v7t5lg2eq&raw=1"
+    alt="Foto de perfil"
+  >
+
+  <h1 id="profileName">Galeria Exclusiva</h1>
+  <p id="profileBio">Bem-vindo(a) à minha galeria especial ✨</p>
+  <div class="status" id="profileStatus">✦ Conteúdo exclusivo ✦</div>
+</section>
+
+<main>
+  <div class="section-heading">
+    <h2 id="galleryTitle">Minha galeria</h2>
+    <span id="photoCount">7 fotos</span>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+</main>
+
+<footer id="footerText">
+  © 2026 · Galeria Exclusiva
+</footer>
+
+<!-- Visualizador -->
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">×</button>
+  <button class="nav-btn prev" onclick="changePhoto(-1)">‹</button>
+  <img id="lightboxImage" src="" alt="Foto ampliada">
+  <button class="nav-btn next" onclick="changePhoto(1)">›</button>
+</div>
+
+<!-- Idiomas -->
+<div class="language-modal" id="languageModal">
+  <div class="language-box">
+    <h3>Choose your language</h3>
+    <button onclick="setLanguage('pt')">🇧🇷 Português</button>
+    <button onclick="setLanguage('en')">🇺🇸 English</button>
+    <button onclick="setLanguage('es')">🇪🇸 Español</button>
+    <button onclick="closeLanguage()">Fechar</button>
+  </div>
+</div>
+
+<script>
+// ======================================
+// CONFIGURAÇÕES
+// ======================================
+
+// Cole aqui seu Direct Link da Monetag.
+// Deixe vazio se não quiser abrir publicidade.
+const MONETAG_DIRECT_LINK = "";
+
+// As 7 fotos da galeria.
+// A foto 4 também é usada no perfil.
+const photos = [
+  "https://www.dropbox.com/scl/fi/t5dxn6thrfwvplpxnt0hd/7b88740f-4bb3-41ab-85ea-4e4a359337dd.webp?rlkey=ixyod6yd4iawkgyf66bxkp3dy&raw=1",
+
+  "https://www.dropbox.com/scl/fi/lyec6d455xplhql4urutd/7251b302-814e-44d2-9d27-6de50fdfc4eb.webp?rlkey=dfcm5yw500hfbwk9takq6hr07&raw=1",
+
+  "https://www.dropbox.com/scl/fi/mwe6ghkl8grjemt0a9s2v/c3b4788a-9888-4059-b7f4-3cbbe0ef720a.webp?rlkey=k7d0wy61w4lq89jrak8oktten&raw=1",
+
+  "https://www.dropbox.com/scl/fi/oakhzkixm8zunm7wwnb0d/d56cc790-d23a-43b4-bc37-fe726dc2e337.webp?rlkey=ttrsz5nx1qdh3cu0v7t5lg2eq&raw=1",
+
+  "https://www.dropbox.com/scl/fi/x5iiopczzzt3ozaw67py8/d864adfb-3b1e-42f2-bcda-f4aa4698544a.webp?rlkey=irbfzmqdizp41du52asqzruli&raw=1",
+
+  "https://www.dropbox.com/scl/fi/21s3lkacwdffndaac0x4o/d89203f1-9cdb-4646-b987-e40658d5a456.webp?rlkey=ezld6b45dd7qpas927q63mo2y&raw=1",
+
+  "https://www.dropbox.com/scl/fi/4o02h0zyrz08yugfckx4k/ffce76e4-af11-4a94-9493-8c820bb6a1ae.webp?rlkey=6ql0jgegywoncbyz8bk37auk3&raw=1"
+];
+
+// ======================================
+// GALERIA
+// ======================================
+
+const gallery = document.getElementById("gallery");
+let currentPhoto = 0;
+
+function renderGallery() {
+  gallery.innerHTML = "";
+
+  photos.forEach((url, index) => {
+    const card = document.createElement("div");
+    card.className = "photo-card";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = `Foto ${index + 1}`;
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.style.display = "none";
+      card.style.background = "#251b35";
+      card.querySelector("small").textContent = "Não foi possível carregar esta foto";
+    };
+
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+
+    const lock = document.createElement("div");
+    lock.className = "lock-icon";
+    lock.textContent = "🔒";
+
+    const button = document.createElement("button");
+    button.className = "view-btn";
+    button.textContent = "VISUALIZAR";
+    button.addEventListener("click", () => openPhoto(index));
+
+    const caption = document.createElement("small");
+    caption.textContent = `Foto ${index + 1}`;
+
+    overlay.append(lock, button, caption);
+    card.append(img, overlay);
+    gallery.appendChild(card);
+  });
+}
+
+function openPhoto(index) {
+  currentPhoto = index;
+
+  // Abre o Direct Link da Monetag, se estiver configurado.
+  if (MONETAG_DIRECT_LINK.trim() !== "") {
+    window.open(MONETAG_DIRECT_LINK, "_blank", "noopener");
+  }
+
+  document.getElementById("lightboxImage").src = photos[index];
+  document.getElementById("lightbox").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("active");
+  document.getElementById("lightboxImage").src = "";
+  document.body.style.overflow = "";
+}
+
+function changePhoto(direction) {
+  currentPhoto = (currentPhoto + direction + photos.length) % photos.length;
+  document.getElementById("lightboxImage").src = photos[currentPhoto];
+}
+
+document.getElementById("lightbox").addEventListener("click", (event) => {
+  if (event.target.id === "lightbox") closeLightbox();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeLightbox();
+    closeLanguage();
+  }
+
+  if (event.key === "ArrowRight") changePhoto(1);
+  if (event.key === "ArrowLeft") changePhoto(-1);
+});
+
+// ======================================
+// IDIOMAS
+// ======================================
+
+const translations = {
+  pt: {
+    name: "Galeria Exclusiva",
+    bio: "Bem-vindo(a) à minha galeria especial ✨",
+    status: "✦ Conteúdo exclusivo ✦",
+    gallery: "Minha galeria",
+    photos: "fotos",
+    view: "VISUALIZAR",
+    footer: "© 2026 · Galeria Exclusiva"
+  },
+  en: {
+    name: "Exclusive Gallery",
+    bio: "Welcome to my special gallery ✨",
+    status: "✦ Exclusive content ✦",
+    gallery: "My gallery",
+    photos: "photos",
+    view: "VIEW",
+    footer: "© 2026 · Exclusive Gallery"
+  },
+  es: {
+    name: "Galería Exclusiva",
+    bio: "Bienvenido(a) a mi galería especial ✨",
+    status: "✦ Contenido exclusivo ✦",
+    gallery: "Mi galería",
+    photos: "fotos",
+    view: "VISUALIZAR",
+    footer: "© 2026 · Galería Exclusiva"
+  }
+};
+
+function setLanguage(language) {
+  const t = translations[language];
+
+  document.getElementById("profileName").textContent = t.name;
+  document.getElementById("profileBio").textContent = t.bio;
+  document.getElementById("profileStatus").textContent = t.status;
+  document.getElementById("galleryTitle").textContent = t.gallery;
+  document.getElementById("photoCount").textContent = `${photos.length} ${t.photos}`;
+  document.getElementById("footerText").textContent = t.footer;
+
+  document.querySelectorAll(".view-btn").forEach(button => {
+    button.textContent = t.view;
+  });
+
+  document.documentElement.lang =
+    language === "pt" ? "pt-BR" : language;
+
+  closeLanguage();
+}
+
+function openLanguage() {
+  document.getElementById("languageModal").classList.add("active");
+}
+
+function closeLanguage() {
+  document.getElementById("languageModal").classList.remove("active");
+}
+
+document.getElementById("languageModal").addEventListener("click", (event) => {
+  if (event.target.id === "languageModal") closeLanguage();
+});
+
+// Inicialização
+renderGallery();
+</script>
+
+</body>
+</html>
